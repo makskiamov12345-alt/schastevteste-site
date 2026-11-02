@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СчастьеВТесте — Семейная пиццерия в Буграх на Тихой 13/1</title>
     
-<meta name="description" content="Самая вкусная пицца, салаты и выгодные сеты в Буграх! Доставка с ул. Тихая 13/1 и по району.">
-<meta property="og:title" content="СчастьеВТесте — Семейная пиццерия">
-<meta property="og:description" content="Горячая пицца, стрит-фуд и закуски. Работаем с 12 до 22. Заказывайте онлайн!">
-<meta property="og:type" content="website">
+    <meta name="description" content="Самая вкусная пицца, салаты и выгодные сеты в Буграх! Доставка с ул. Тихая 13/1 и по району.">
+    <meta property="og:title" content="СчастьеВТесте — Семейная пиццерия">
+    <meta property="og:description" content="Горячая пицца, стрит-фуд и закуски. Работаем с 12 до 22. Заказывайте онлайн!">
+    <meta property="og:type" content="website">
 
-<meta property="og:image" content="https://makskiamov12345-alt.github.io/schastevteste-site/images/preview.jpg">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+    <meta property="og:image" content="https://makskiamov12345-alt.github.io/schastevteste-site/images/preview.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
     
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍕</text></svg>">
 
@@ -85,18 +85,20 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             border-bottom: 3px solid var(--accent);
         }
 
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             text-decoration: none;
+            flex-shrink: 0;
         }
 
-        .logo-img { height: 60px; width: auto; }
-        .logo-text { font-family: var(--font-hand); font-size: 1.5rem; color: var(--text-main); line-height: 1; }
+        .logo-img { height: 60px; width: auto; flex-shrink: 0; }
+        .logo-text { font-family: var(--font-hand); font-size: 1.5rem; color: var(--text-main); line-height: 1.05; white-space: nowrap; }
         
         /* Стили для фразы в центре */
         .header-tagline {
@@ -107,6 +109,7 @@
             flex: 1;
             text-align: center;
             padding: 0 20px;
+            white-space: nowrap;
         }
 
         /* Скрываем фразу на планшетах и мобильных */
@@ -115,17 +118,52 @@
         }
 
         .btn-chat-small {
-            background: var(--accent); color: var(--text-main); padding: 8px 20px;
-            border-radius: 50px; font-weight: 800; font-size: 0.9rem; border: 2px solid white;
-            box-shadow: 0 4px 10px rgba(255, 209, 102, 0.4); transition: all 0.3s;
+            background: var(--accent);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(255, 209, 102, 0.4);
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .btn-chat-small:hover { transform: scale(1.05); background: #FFDD85; }
 
-        .header-right { display: flex; align-items: center; gap: 15px; }
-        .phone-link { font-weight: 700; color: var(--text-main); font-size: 0.95rem; display: flex; align-items: center; gap: 5px; }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .phone-link {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
         .phone-link:hover { color: var(--primary); }
-        @media(max-width: 767px) {
-            .phone-link { font-size: 0.85rem; }
+
+        @media (max-width: 767px) {
+            header { padding: 10px 4%; gap: 8px; }
+            .logo-container { gap: 8px; }
+            .logo-img { height: 42px; }
+            .logo-text { font-size: 1.15rem; }
+            .logo-text span { font-size: 1.05rem !important; }
+            .header-right {
+                flex-direction: column-reverse;
+                align-items: flex-end;
+                gap: 4px;
+            }
+            .phone-link { font-size: 0.8rem; line-height: 1.1; }
+            .btn-chat-small { padding: 5px 12px; font-size: 0.8rem; }
         }
 
         /* --- STICKY NAV --- */
@@ -151,11 +189,14 @@
         @media(min-width: 768px) { 
             .sticky-nav { justify-content: center; } 
         }
+        @media(max-width: 767px) {
+            .sticky-nav { top: 73px; }
+        }
 
         /* --- HERO --- */
         .hero {
             text-align: center; padding: 120px 20px 80px;
-            background: linear-gradient(rgba(255, 126, 95, 0.6), rgba(254, 180, 123, 0.6)), url('images/zastavka.jpg');
+            background: linear-gradient(rgba(255, 126, 95, 0.6), rgba(254, 180, 123, 0.6)), url('https://schastevteste.ru/images/zastavka.jpg');
             background-size: cover; background-position: center; background-attachment: fixed;
             color: white; border-radius: 0 0 50px 50px; margin-bottom: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -322,22 +363,22 @@
         .msg-user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
         .chat-input-area { padding: 10px; border-top: 1px solid #eee; display: flex; gap: 5px; background: white;}
         .chat-input-area button {
-            width: 50px;           /* Ширина кнопки */
-            height: 50px;          /* Высота кнопки */
-            border-radius: 50%;    /* Делает кнопку круглой */
-            background: var(--primary); /* Красный цвет (как у бренда) */
-            color: white;          /* Белая стрелочка */
-            font-size: 1.5rem;     /* Размер самой стрелочки */
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 1.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: 0.2s;
-            box-shadow: 0 4px 10px rgba(255, 82, 82, 0.3); /* Тень для красоты */
+            box-shadow: 0 4px 10px rgba(255, 82, 82, 0.3);
         }
 
         .chat-input-area button:hover {
             background: var(--primary-hover);
-            transform: scale(1.1); /* Легкое увеличение при наведении */
+            transform: scale(1.1);
         }
         #chatInput { flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #ddd; }
 
@@ -353,14 +394,15 @@
         .btn-clear { display: block; width: 100%; text-align: center; margin-top: 10px; color: #999; font-size: 0.85rem; text-decoration: underline; background: none; border: none; }
 
         /* --- MOBILE FIXES --- */
-        @media(max-width:480px) {
-            header { padding: 10px 15px; }
-            .logo-text { font-size: 1.2rem; }
-            .logo-img { height: 40px; }
-            .btn-chat-small { padding: 6px 12px; font-size: 0.8rem; }
+        @media (max-width: 480px) {
+            header { padding: 8px 12px; }
+            .logo-img { height: 36px; }
+            .logo-text { font-size: 1.05rem; }
+            .logo-text span { font-size: 0.95rem !important; }
+            .phone-link { font-size: 0.75rem; }
+            .btn-chat-small { padding: 5px 10px; font-size: 0.78rem; }
             .chat-window { width: 90vw; height: 70vh; right: 5vw; }
             .hero h1 { font-size: 1.8rem; line-height: 1.3; }
-            .phone-link { font-size: 0.8rem; }
         }
 
         /* --- КНОПКА НАВЕРХ (Только для мобильных) --- */
@@ -370,25 +412,25 @@
             bottom: 30px;
             left: 5vw; 
             z-index: 1500;
-            width: 40px; /* Сделали поменьше */
+            width: 40px;
             height: 40px;
-            background: rgba(255, 255, 255, 0.7); /* Полупрозрачный фон */
-            backdrop-filter: blur(4px); /* Легкое размытие под кнопкой */
-            color: var(--text-main); /* Не такая яркая */
-            border: 1px solid rgba(0,0,0,0.1); /* Тонкая рамка */
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            color: var(--text-main);
+            border: 1px solid rgba(0,0,0,0.1);
             border-radius: 50%;
-            font-size: 1.2rem; /* Чуть меньше иконка */
+            font-size: 1.2rem;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             cursor: pointer;
             align-items: center;
             justify-content: center;
             transition: 0.3s;
-            opacity: 0.6; /* Общая полупрозрачность */
+            opacity: 0.6;
         }
 
         #scrollTopBtn:hover, #scrollTopBtn:active { 
             transform: scale(0.95); 
-            opacity: 1; /* При касании становится четкой */
+            opacity: 1;
         }
 
         @media (max-width: 768px) {
@@ -425,7 +467,7 @@
 
 <header id="top">
     <a href="#top" class="logo-container">
-        <img src="logo.png" alt="СчастьеВТесте" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+        <img src="https://schastevteste.ru/logo.png" alt="СчастьеВТесте" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
         <span style="display:none; font-size: 2rem;">🍕</span>
         <div class="logo-text">Счастье<br><span style="color:var(--primary); font-size:1.3rem;">ВТесте</span></div>
     </a>
@@ -463,10 +505,10 @@
         <div class="menu-container">
 
             <div id="cat-pizza" class="menu-category-title"><span>🍕 Горячая Пицца</span></div>
-   <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/fermer.jpg" class="card-img" alt="Фермерская🆕" loading="eager">
+                       <img src="https://schastevteste.ru/images/fermer.jpg" class="card-img" alt="Фермерская🆕" loading="eager">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Фермерская🆕</span><span class="price-tag">810 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -495,7 +537,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/govydina.jpg" class="card-img" alt="Карпаччо🆕" loading="eager">
+                       <img src="https://schastevteste.ru/images/govydina.jpg" class="card-img" alt="Карпаччо🆕" loading="eager">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Карпаччо🆕</span><span class="price-tag">780 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -524,7 +566,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/meksika.jpg" class="card-img" alt="Мексиканская🆕" loading="eager">
+                       <img src="https://schastevteste.ru/images/meksika.jpg" class="card-img" alt="Мексиканская🆕" loading="eager">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Мексиканская🆕</span><span class="price-tag">720 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -550,10 +592,10 @@
                     </div>
                 </details>
             </article>
-  <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/becon.jpg" class="card-img" alt="Огненный бекон🆕" loading="eager">
+                       <img src="https://schastevteste.ru/images/becon.jpg" class="card-img" alt="Огненный бекон🆕" loading="eager">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Огненный бекон🆕 </span><span class="price-tag">740 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -579,18 +621,17 @@
                     </div>
                 </details>
             </article>
-  <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/pizza brokolly.jpg" class="card-img" alt="Меридиан🆕" loading="eager">
+                       <img src="https://schastevteste.ru/images/pizza brokolly.jpg" class="card-img" alt="Меридиан🆕" loading="eager">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Меридиан🆕</span><span class="price-tag">820 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
                         </div>
                     </summary>
                     <div class="details-content">
-                        <p class="ingredients">Филе лосося,соцветия брокколи,спелые томаты черри,моцарелла,чеддер,на белом соусе
-</p>
+                        <p class="ingredients">Филе лосося,соцветия брокколи,спелые томаты черри,моцарелла,чеддер,на белом соусе</p>
                         <div class="extra-options-block">
                             <div class="extra-options-title">🎯 Дополнительно:</div>
                             <label class="extra-option-label"><input type="checkbox" class="extra-cheese-check"> 🧀 Сырный бортик (+120₽)</label>
@@ -612,7 +653,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/salami.jpg" class="card-img" alt="Салями" loading="eager">
+                       <img src="https://schastevteste.ru/images/salami.jpg" class="card-img" alt="Салями" loading="eager">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Салями</span><span class="price-tag">760 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -642,7 +683,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/vitamin.jpg" class="card-img" alt="Витамин" loading="eager">
+                       <img src="https://schastevteste.ru/images/vitamin.jpg" class="card-img" alt="Витамин" loading="eager">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Витамин</span><span class="price-tag">600 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -672,7 +713,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/vetchina grib.jpg" class="card-img" alt="Грибная" loading="lazy">
+                       <img src="https://schastevteste.ru/images/vetchina grib.jpg" class="card-img" alt="Грибная" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Грибная</span><span class="price-tag">650 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -702,7 +743,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/i3pizz.jpg" class="card-img" alt="i3Пицц" loading="lazy">
+                       <img src="https://schastevteste.ru/images/i3pizz.jpg" class="card-img" alt="i3Пицц" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>i3Пицц</span><span class="price-tag">690 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -732,7 +773,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/fray chiken.jpg" class="card-img" alt="Фрай-чикен" loading="lazy">
+                       <img src="https://schastevteste.ru/images/fray chiken.jpg" class="card-img" alt="Фрай-чикен" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Фрай-чикен</span><span class="price-tag">690 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -762,7 +803,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/ogma.jpg" class="card-img" alt="Огма" loading="lazy">
+                       <img src="https://schastevteste.ru/images/ogma.jpg" class="card-img" alt="Огма" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Огма</span><span class="price-tag">690 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -792,7 +833,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/vetchina grib.jpg" class="card-img" alt="Ветчина-грибы" loading="lazy">
+                       <img src="https://schastevteste.ru/images/vetchina grib.jpg" class="card-img" alt="Ветчина-грибы" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Ветчина-грибы</span><span class="price-tag">670 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -822,7 +863,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/bbq.jpg" class="card-img" alt="BBQ" loading="lazy">
+                       <img src="https://schastevteste.ru/images/bbq.jpg" class="card-img" alt="BBQ" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>BBQ</span><span class="price-tag">710 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -852,7 +893,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/peperony.jpg" class="card-img" alt="Пеперони" loading="lazy">
+                       <img src="https://schastevteste.ru/images/peperony.jpg" class="card-img" alt="Пеперони" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Пеперони</span><span class="price-tag">710 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -882,7 +923,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/mysnay kapella.jpg" class="card-img" alt="Мясная капелла" loading="lazy">
+                       <img src="https://schastevteste.ru/images/mysnay kapella.jpg" class="card-img" alt="Мясная капелла" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Мясная капелла</span><span class="price-tag">710 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -912,7 +953,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/big pig.jpg" class="card-img" alt="Big-Pig" loading="lazy">
+                       <img src="https://schastevteste.ru/images/big pig.jpg" class="card-img" alt="Big-Pig" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Big-Pig</span><span class="price-tag">710 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -942,7 +983,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/aliot.jpg" class="card-img" alt="Алиот" loading="lazy">
+                       <img src="https://schastevteste.ru/images/aliot.jpg" class="card-img" alt="Алиот" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Алиот</span><span class="price-tag">690 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -953,7 +994,7 @@
                         <div class="extra-options-block">
                             <div class="extra-options-title">🎯 Дополнительно:</div>
                             <label class="extra-option-label"><input type="checkbox" class="extra-cheese-check"> 🧀 Сырный бортик (+120₽)</label>
-                            <label class="extra-option-label"><input type="checkbox" class="extra-double-check"> 🧀 Двойной сыр  (+100₽)</label>
+                            <label class="extra-option-label"><input type="checkbox" class="extra-double-check"> 🧀 Двойной сыр (+100₽)</label>
                             <label class="extra-option-label"><input type="checkbox" class="extra-spicy-check"> 🌶️ Острый соус (+50₽)</label>
                         </div>
                         <div class="price-row">
@@ -972,7 +1013,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/karbonara.jpg" class="card-img" alt="Карбонара" loading="lazy">
+                       <img src="https://schastevteste.ru/images/karbonara.jpg" class="card-img" alt="Карбонара" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Карбонара</span><span class="price-tag">700 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1002,7 +1043,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/teriyaki.jpg" class="card-img" alt="Терияки" loading="lazy">
+                       <img src="https://schastevteste.ru/images/teriyaki.jpg" class="card-img" alt="Терияки" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Терияки</span><span class="price-tag">730 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1029,11 +1070,10 @@
                 </details>
             </article>
 
-
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/kravc.jpg" class="card-img" alt="Кравц" loading="lazy">
+                       <img src="https://schastevteste.ru/images/kravc.jpg" class="card-img" alt="Кравц" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Кравц</span><span class="price-tag">740 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1063,7 +1103,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/neapolitanskay.jpg" class="card-img" alt="Неаполитанская" loading="lazy">
+                       <img src="https://schastevteste.ru/images/neapolitanskay.jpg" class="card-img" alt="Неаполитанская" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Неаполитанская</span><span class="price-tag">720 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1093,7 +1133,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/syrny rae.jpg" class="card-img" alt="Сырный рай" loading="lazy">
+                       <img src="https://schastevteste.ru/images/syrny rae.jpg" class="card-img" alt="Сырный рай" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Сырный рай</span><span class="price-tag">860 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1123,7 +1163,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/cezar.jpg" class="card-img" alt="Пицца Цезарь" loading="lazy">
+                       <img src="https://schastevteste.ru/images/cezar.jpg" class="card-img" alt="Пицца Цезарь" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Пицца Цезарь</span><span class="price-tag">770 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1153,7 +1193,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/dary mora.jpg" class="card-img" alt="Дары моря" loading="lazy">
+                       <img src="https://schastevteste.ru/images/dary mora.jpg" class="card-img" alt="Дары моря" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Дары моря</span><span class="price-tag">870 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1179,10 +1219,10 @@
                     </div>
                 </details>
             </article>
-               <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/miso.jpg" class="card-img" alt="Мясная🆕" loading="lazy">
+                       <img src="https://schastevteste.ru/images/miso.jpg" class="card-img" alt="Мясная🆕" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Мясная🆕</span><span class="price-tag">720 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1212,7 +1252,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/c ananacom.jpg" class="card-img" alt="С ананасами" loading="lazy">
+                       <img src="https://schastevteste.ru/images/c ananacom.jpg" class="card-img" alt="С ананасами" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>С ананасами</span><span class="price-tag">850 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1242,7 +1282,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/sinyaagrusha.jpeg" class="card-img" alt="Синяя груша" loading="lazy">
+                       <img src="https://schastevteste.ru/images/sinyaagrusha.jpeg" class="card-img" alt="Синяя груша" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Синяя груша</span><span class="price-tag">800 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1272,7 +1312,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/kalcone.jpg" class="card-img" alt="Кальцоне" loading="lazy">
+                       <img src="https://schastevteste.ru/images/kalcone.jpg" class="card-img" alt="Кальцоне" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Кальцоне</span><span class="price-tag">720 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1304,7 +1344,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/fist.jpg" class="card-img" alt="Милано" loading="lazy">
+                       <img src="https://schastevteste.ru/images/fist.jpg" class="card-img" alt="Милано" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Милано</span><span class="price-tag">700 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1331,10 +1371,10 @@
                 </details>
             </article> 
 
-             <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/rukol.jpg" class="card-img" alt="Руккола" loading="lazy">
+                       <img src="https://schastevteste.ru/images/rukol.jpg" class="card-img" alt="Руккола" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Руккола</span><span class="price-tag">750 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1361,10 +1401,10 @@
                 </details>
             </article>
 
-             <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/pepe.jpg" class="card-img" alt="Пепперони" loading="lazy">
+                       <img src="https://schastevteste.ru/images/pepe.jpg" class="card-img" alt="Пепперони" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Пепперони</span><span class="price-tag">690 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1391,10 +1431,10 @@
                 </details>
             </article>
 
-             <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/tunes.jpg" class="card-img" alt="Тунец" loading="lazy">
+                       <img src="https://schastevteste.ru/images/tunes.jpg" class="card-img" alt="Тунец" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Тунец</span><span class="price-tag">800 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1421,10 +1461,10 @@
                 </details>
             </article>
 
-             <article class="pizza-item">
+            <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/sir1.jpg" class="card-img" alt="Сырная" loading="lazy">
+                       <img src="https://schastevteste.ru/images/sir1.jpg" class="card-img" alt="Сырная" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Сырная</span><span class="price-tag">680 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1456,7 +1496,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/salatces.jpg" class="card-img" alt="Цезарь с курицей" loading="lazy">
+                        <img src="https://schastevteste.ru/images/salatces.jpg" class="card-img" alt="Цезарь с курицей" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Цезарь с курицей</span><span class="price-tag">450 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1480,7 +1520,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/salatkrevetka.jpg" class="card-img" alt="Цезарь с креветками" loading="lazy">
+                        <img src="https://schastevteste.ru/images/salatkrevetka.jpg" class="card-img" alt="Цезарь с креветками" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Цезарь с креветкой</span><span class="price-tag">550 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1504,7 +1544,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/salatutka.jpg" class="card-img" alt="Дикая утка" loading="lazy">
+                        <img src="https://schastevteste.ru/images/salatutka.jpg" class="card-img" alt="Дикая утка" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Дикая утка</span><span class="price-tag">490 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1530,7 +1570,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/cesar roll.jpeg" class="card-img" alt="Цезарь-ролл" loading="lazy">
+                        <img src="https://schastevteste.ru/images/cesar roll.jpeg" class="card-img" alt="Цезарь-ролл" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Цезарь-ролл</span><span class="price-tag">199 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1553,7 +1593,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/giros roll.jpeg" class="card-img" alt="Гирос-ролл" loading="lazy">
+                        <img src="https://schastevteste.ru/images/giros roll.jpeg" class="card-img" alt="Гирос-ролл" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Гирос-ролл</span><span class="price-tag">229 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1576,7 +1616,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/shrim roll.jpeg" class="card-img" alt="Шримп-ролл" loading="lazy">
+                        <img src="https://schastevteste.ru/images/shrim roll.jpeg" class="card-img" alt="Шримп-ролл" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Шримп-ролл</span><span class="price-tag">259 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1601,7 +1641,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/fri.jpg" class="card-img" alt="Картофель Фри" loading="lazy">
+                        <img src="https://schastevteste.ru/images/fri.jpg" class="card-img" alt="Картофель Фри" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Картофель Фри</span><span class="price-tag">240 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1623,7 +1663,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/ribnie palochki.jpg" class="card-img" alt="Рыбные палочки" loading="lazy">
+                        <img src="https://schastevteste.ru/images/ribnie palochki.jpg" class="card-img" alt="Рыбные палочки" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Рыбные палочки</span><span class="price-tag">330 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1646,7 +1686,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/adaxo.jpg" class="card-img" alt="Дольки Айдахо" loading="lazy">
+                        <img src="https://schastevteste.ru/images/adaxo.jpg" class="card-img" alt="Дольки Айдахо" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Дольки Айдахо</span><span class="price-tag">250 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1669,7 +1709,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/krily bbq.jpg" class="card-img" alt="Крылья BBQ" loading="lazy">
+                        <img src="https://schastevteste.ru/images/krily bbq.jpg" class="card-img" alt="Крылья BBQ" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Крылья BBQ</span><span class="price-tag">320 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1692,7 +1732,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/naggetsy.jpg" class="card-img" alt="Наггетсы" loading="lazy">
+                        <img src="https://schastevteste.ru/images/naggetsy.jpg" class="card-img" alt="Наггетсы" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Наггетсы</span><span class="price-tag">290 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1715,7 +1755,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                        <img src="images/cheese.jpg" class="card-img" alt="Хот-чиз" loading="lazy">
+                        <img src="https://schastevteste.ru/images/cheese.jpg" class="card-img" alt="Хот-чиз" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Хот-чиз</span><span class="price-tag">290 ₽</span></div>
                             <span class="expand-hint">Вкусненько ✨</span>
@@ -1740,7 +1780,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/set1.jpg" class="card-img" alt="Пивной сет" loading="lazy">
+                       <img src="https://schastevteste.ru/images/set1.jpg" class="card-img" alt="Пивной сет" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Пивной сет</span><span class="price-tag">1 250 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1764,7 +1804,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/set3.jpg" class="card-img" alt="Комбо №2" loading="lazy">
+                       <img src="https://schastevteste.ru/images/set3.jpg" class="card-img" alt="Комбо №2" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Комбо №2</span><span class="price-tag">1 820 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1788,7 +1828,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/set4.jpg" class="card-img" alt="Комбо №3" loading="lazy">
+                       <img src="https://schastevteste.ru/images/set4.jpg" class="card-img" alt="Комбо №3" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Комбо №3</span><span class="price-tag">1 890 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1812,7 +1852,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/set5.jpg" class="card-img" alt="Комбо №4" loading="lazy">
+                       <img src="https://schastevteste.ru/images/set5.jpg" class="card-img" alt="Комбо №4" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Комбо №4</span><span class="price-tag">1 999 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1836,7 +1876,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/set6.jpg" class="card-img" alt="Детский бокс №1" loading="lazy">
+                       <img src="https://schastevteste.ru/images/set6.jpg" class="card-img" alt="Детский бокс №1" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Детский бокс №1</span><span class="price-tag">550 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1860,7 +1900,7 @@
             <article class="pizza-item">
                 <details>
                     <summary class="card-header">
-                       <img src="images/set7.jpg" class="card-img" alt="Детский бокс №2" loading="lazy">
+                       <img src="https://schastevteste.ru/images/set7.jpg" class="card-img" alt="Детский бокс №2" loading="lazy">
                         <div class="card-body-preview">
                             <div class="card-title"><span>Детский бокс №2</span><span class="price-tag">800 ₽</span></div>
                             <span class="expand-hint">Узнать состав ✨</span>
@@ -1889,7 +1929,7 @@
             
             <div id="viewChat">
                 <div class="chat-header">
-                    <div style="background:white; border-radius:50%; width:35px; height:35px; display:flex; align-items:center; justify-content:center;">👨🍳</div>
+                    <div style="background:white; border-radius:50%; width:35px; height:35px; display:flex; align-items:center; justify-content:center;">👨‍🍳</div>
                     <div style="flex:1"><b>Тестяшка</b><br><small>Онлайн</small></div>
                     <button onclick="switchView('cart')" style="background:white; padding:5px 12px; border-radius:15px; font-weight:700; font-size:0.8rem;">🛒 Корзина</button>
                 </div>
@@ -1925,7 +1965,8 @@
 
     <footer>
         <div class="logo-container" style="justify-content: center; margin-bottom: 20px;">
-            <img src="logo.png" alt="СчастьеВТесте" class="logo-img" style="height: 50px;">
+            <img src="https://schastevteste.ru/logo.png" alt="СчастьеВТесте" class="logo-img" style="height: 50px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+            <span style="display:none; font-size: 2rem;">🍕</span>
             <div class="logo-text">Счастье<br><span style="color:var(--primary); font-size:1.3rem;">ВТесте</span></div>
         </div>
         <div style="text-align:center; opacity:0.8;">
@@ -1934,8 +1975,8 @@
             <p>📞 <a href="tel:+79819794269" class="footer-link">+7 (981) 979-42-69</a></p>
         </div>
         <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.6; text-align:center;">
-    © 2026 <a href="https://rocket-landing.ru/" target="_blank" class="footer-link">Made with Love ❤️</a>
-</p>
+            © 2026 <a href="https://rocket-landing.ru/" target="_blank" class="footer-link">Made with Love ❤️</a>
+        </p>
     </footer>
 
 <script>
